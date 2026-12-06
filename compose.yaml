@@ -5,6 +5,19 @@ services:
       dockerfile: Dockerfile.train
     env_file: .env
     volumes:
-    - models:/app/models
+      - models:/app/models
+
+  api:
+    build:
+      context: .
+      dockerfile: Dockerfile.api
+    depends_on:
+      train:
+        condition: service_completed_successfully
+    volumes:
+      - models:/app/models:ro
+    ports:
+      - "8000:8000"
+
 volumes:
-  models: null
+  models:
